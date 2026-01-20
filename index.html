@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>حساب الموزونة</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .beta {
+      color: #777;
+      margin-bottom: 40px;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      max-width: 400px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      cursor: pointer;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      margin-top: 15px;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .red { color: red; }
+    .orange { color: orange; }
+    .green { color: green; }
+    .gold { color: darkgreen; }
+  </style>
+</head>
+<body>
+
+  <h1>حساب الموزونة</h1>
+  <div class="beta">⚠️ هذا الموقع إصدار تجريبي فقط</div>
+
+  <div class="box">
+    <p>الثانوية (30%)</p>
+    <input type="number" id="highschool" placeholder="اكتب درجتك">
+
+    <p>القدرات (30%)</p>
+    <input type="number" id="qodrat" placeholder="اكتب درجتك">
+
+    <p>التحصيلي (40%)</p>
+    <input type="number" id="tahseeli" placeholder="اكتب درجتك">
+
+    <button onclick="calculate()">احسب الموزونة</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const high = Number(document.getElementById("highschool").value);
+      const qodrat = Number(document.getElementById("qodrat").value);
+      const tahseeli = Number(document.getElementById("tahseeli").value);
+
+      if (!high  !qodrat  !tahseeli) {
+        document.getElementById("result").innerHTML = "دخل جميع الدرجات 👀";
+        return;
+      }
+
+      const score = (high*0.3 + qodrat*0.3 + tahseeli*0.4).toFixed(2);
+      let msg = "";
+      let cls = "";
+
+      if (score < 75) {
+        msg = "شد حيلك وحاول ترفع درجاتك 💔";
+        cls = "red";
+      } else if (score < 85) {
+        msg = "ممتاز 👌";
+        cls = "orange";
+      } else if (score < 90) {
+        msg = "ممتاز يا بطل 🔥";
+        cls = "green";
+      } else {
+        msg = "ممتاز، وفقك الله وسدد خطاك 🤍";
+        cls = "gold";
+      }
+
+      document.getElementById("result").innerHTML =
+        موزونتك: <span class="${cls}">${score}</span><br>${msg};
+    }
+  </script>
+
+</body>
+</html>
